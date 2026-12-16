@@ -10,7 +10,18 @@ LINE = (
 )
 
 
+def validate_line(line: str) -> None:
+    """Raise ValueError unless line is a single non-empty line under 180 chars."""
+    if not line:
+        raise ValueError("entry line must not be empty")
+    if "\n" in line or "\r" in line:
+        raise ValueError("entry line must be a single line")
+    if len(line) >= 180:
+        raise ValueError("entry line must be under 180 characters")
+
+
 def main() -> None:
+    validate_line(LINE)
     out_path = os.environ.get("ENTRY_OUT", "/output/entry.txt")
     parent = os.path.dirname(os.path.abspath(out_path))
     os.makedirs(parent, exist_ok=True)
